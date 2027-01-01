@@ -28,10 +28,11 @@ Convierte la currency en vivo y encuentra compras concretas en el Trade oficial 
    - **Plataforma consola (`PS5` / `Xbox`)**: exigir siempre **Instant Buyout / Merchant Tabs** (`Trade` asíncrono/compra directa) y evitar listados manuales por whisper salvo petición explícita.
    - **Nivel**: filtrar `Required Level <= character.level` (salvo que el usuario pida pre-compra para futuros niveles).
    - **Trampas de sinergia**: excluir bases, únicos o corrupciones prohibidas por `build.key_rules_and_traps`.
+   - **Prioridad defensiva**: consulta `verified_in_game.resistances` y atributos confirmados en el perfil para priorizar los mods que realmente faltan al buscar ítems raros.
    - **Precio máximo**: respetar el presupuesto líquido disponible (y el tope por slot si se define).
 
-4. **Buscar y curar opciones en `pathofexile2.com/trade`**:
-   - Usa el subagente `browser` para ejecutar las búsquedas en el Trade oficial (nunca raspar manualmente saltando controles).
+4. **Buscar y curar opciones en `pathofexile2.com/trade` (redirige a `pathofexile.com/trade2`)**:
+   - **Regla de subagentes**: puedes consultar las tasas de mercado (`poe2_currency_prices` / `poe2_currency_check` o un subagente `research`) en paralelo mientras `browser` prepara los filtros, pero usa máximo **1 instancia simultánea** de `browser` en Trade (búsquedas secuenciales ordenadas) para evitar rate-limits (HTTP 429) y CAPTCHAs.
    - Evalúa las mejores opciones por relación calidad/precio, verificando atributos requeridos, sockets/corrupciones y resistencias.
 
 5. **Presentar propuesta de compra (SIN ejecutar compras)**:

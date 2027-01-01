@@ -31,6 +31,7 @@ Punto de entrada único del asistente: prepara el entorno tras clonar el repo, d
 3. **Iniciar sesión en Path of Exile 2 (sin compartir contraseñas)**:
    - Usa el subagente `browser` para abrir `https://pathofexile2.com/my-account/characters`.
    - Si la página redirige al login o muestra un CAPTCHA / verificación humana, detente y pide al usuario que inicie sesión directamente en la pestaña visible del navegador (PSN / Xbox / Steam / cuenta GGG); luego reanuda el mismo subagente.
+   - **Regla de subagentes**: usa máximo **1 instancia simultánea** de `browser` contra `pathofexile2.com` (evita rate-limits HTTP 429 o CAPTCHAs de GGG). Si necesitas leer una guía extensa o wiki al mismo tiempo que `browser` inspecciona el personaje, lanza un subagente `research` en paralelo.
    - **Prohibido**: nunca pidas contraseñas, tokens ni cookies de sesión por el chat, ni intentes saltarte verificaciones de seguridad.
 
 4. **Listar y seleccionar personaje de la cuenta**:
@@ -42,7 +43,7 @@ Punto de entrada único del asistente: prepara el entorno tras clonar el repo, d
 5. **Pedir datos de plataforma, build y currency**:
    - Pregunta solo lo que no se haya podido inferir:
      - Plataforma: `PS5`, `Xbox` o `PC`.
-     - URL de la guía objetivo (Mobalytics, Maxroll, `pobb.in`, `poe.ninja/poe2/pob` o similar) y nombre de la fase objetivo.
+     - URL opcional de la guía objetivo (Mobalytics, Maxroll, `pobb.in`, `poe.ninja/poe2/pob` o similar) y nombre de la fase objetivo. Si el jugador sigue una build propia sin guía externa, pide su skill principal, defensas objetivo y estilo de juego.
      - URL opcional de `My Builds` (`https://pathofexile2.com/build/<id>`).
      - Currency actual y reglas de reserva (ej. cuántos Divines mantener intactos).
    - Lee la guía objetivo (vía navegador/web o `poe2_pob_decode` si aplica) para extraer weapon sets, ítems clave, prioridades de stats y trampas de sinergia.

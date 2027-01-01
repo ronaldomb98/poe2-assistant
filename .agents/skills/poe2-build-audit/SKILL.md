@@ -17,15 +17,17 @@ Compara el equipo equipado real contra la fase objetivo de la build y prioriza m
    - Si no existe perfil activo, cambia a la skill `poe2-setup`.
 
 2. **Refrescar equipo equipado**:
-   - Abre la URL `character.viewer_url` (`https://pathofexile2.com/my-account/characters/<id>`) mediante el subagente `browser` para leer el equipo equipado actual, nivel y clase.
+   - Abre la URL `character.viewer_url` (`https://pathofexile2.com/my-account/characters/<id>`) mediante **1 sola instancia simultánea** del subagente `browser` (evita rate-limits HTTP 429 o CAPTCHAs en `pathofexile2.com`).
+   - Cuando necesites leer una guía larga o consultar wiki/mecánicas en paralelo, lanza un subagente `research` mientras `browser` inspecciona el personaje.
    - Si el usuario pega texto copiado del juego (`Ctrl+C`), usa `poe2_parse_item` (MCP) para desglosar mods, tiers y stats base.
 
-3. **Marcar puntos ciegos de la web oficial**:
-   - Deja claro en el análisis que `pathofexile2.com/my-account/characters/<id>` no expone:
+3. **Revisar `verified_in_game` y marcar puntos ciegos de la web oficial**:
+   - Lee primero `verified_in_game` en el YAML activo (resistencias, Spirit, keystones confirmados, links de gemas principales y notas de stash) para no volver a preguntar datos ya confirmados por el usuario.
+   - Deja claro que `pathofexile2.com/my-account/characters/<id>` no expone:
      - Stash ni mochila
      - Gemas engarzadas / supports
      - Árbol pasivo
-   - Cuando una recomendación dependa de un keystone, gema o atributo del árbol, márcalo como "por confirmar en juego".
+   - Cuando una recomendación dependa de un dato aún `null`/vacío en `verified_in_game`, márcalo como "por confirmar en juego".
 
 4. **Auditoría slot por slot contra la guía**:
    - Compara cada slot (Weapon Set 1, Offhand Set 1, Weapon Set 2, Helmet, Body Armour, Gloves, Boots, Amulet, Rings, Belt, Charms/Flasks) contra `build.target_phase` en la guía.
@@ -37,7 +39,7 @@ Compara el equipo equipado real contra la fase objetivo de la build y prioriza m
    - Cuando haya duda sobre una mecánica, único o mod, consulta `poe2_wiki_search`, `poe2_wiki_page` o `poe2_db_lookup` (MCP).
 
 5. **Actualizar perfil y entregar plan priorizado**:
-   - Actualiza `equipment.confirmed_upgrades`, `equipment.pending_replacements`, `character.level` y `updated_at` en el YAML activo.
+   - Actualiza `equipment.confirmed_upgrades`, `equipment.pending_replacements`, `character.level`, `updated_at` y cualquier dato nuevo que el usuario confirme dentro de `verified_in_game` en el YAML activo.
    - Presenta mejoras ordenadas en:
      - **Crítico** (huecos vacíos, trampas activas o requisitos rotos)
      - **Alta** (mayores ganancias de DPS/supervivencia compatibles con el nivel actual)

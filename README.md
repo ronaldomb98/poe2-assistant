@@ -15,13 +15,27 @@ Sirve para:
 | --- | --- | --- |
 | `AGENTS.md` | Sí | Reglas siempre activas (ToS de GGG, confirmación obligatoria, lectura de perfil activo, consola/Instant Buyout, privacidad). |
 | `.agents/skills/*/SKILL.md` | Sí | 5 flujos reutilizables para cualquier jugador, liga o build. |
-| `.agents/mcp_config.json` | Sí | Plantilla portable de referencia del MCP `sergeyklay/poe2-mcp-server`. |
 | `.agents/plugins/poe2-mcp/plugin.json` | Sí | Plugin de workspace que activa el MCP únicamente dentro de este repositorio. |
 | `scripts/setup-mcp.mjs` | Sí | Script multiplataforma (macOS/Windows/Linux) que clona, compila y genera el `mcp_config.json` local del plugin. |
-| `templates/` | Sí | Plantilla YAML de perfil (`profile.example.yaml`) e instrucciones para Gemini Gem (`gemini-gem-instructions.md`). |
+| `templates/` | Sí | Plantilla YAML de perfil (`profile.example.yaml`), ejemplo portable de MCP (`mcp_config.example.json`) e instrucciones para Gemini Gem (`gemini-gem-instructions.md`). |
 | `profiles/*` | **No** (`.gitignore`) | Tus perfiles reales (`active.yaml`, `<slug>.yaml` y `<slug>-gemini-gem.md`). Solo `profiles/.gitkeep` entra en Git. |
 | `tools/poe2-mcp-server/` | **No** (`.gitignore`) | Instalación y compilación local del servidor MCP. |
 | `.agents/plugins/poe2-mcp/mcp_config.json` | **No** (`.gitignore`) | Configuración local generada con la ruta absoluta de tu máquina. |
+
+---
+
+## Solo escribe lo que necesitas (sin comandos)
+
+No necesitas memorizar nombres de skills. Abre este workspace en Antigravity y pide las cosas en lenguaje natural:
+
+| Qué dices | Qué hace automáticamente |
+| --- | --- |
+| *"Acabo de clonar el repo, configura mi cuenta"* | Instala el plugin local del MCP, abre login en PoE2, lista tus personajes y crea tu perfil (`poe2-setup`). |
+| *"Revisa mi personaje y dime qué cambiar primero"* | Audita tu equipo equipado frente a tu build y detecta trampas o huecos (`poe2-build-audit`). |
+| *"Tengo 50 Ex y 5 Chaos, búscame un escudo en Trade"* | Convierte currency en vivo y busca opciones respetando plataforma y nivel (`poe2-trade-shopper`). |
+| *"Sube este `.build` a mi cuenta"* | Carga el archivo en `My Builds` o sincroniza `Item Filters` sin borrar nada (`poe2-build-sync`). |
+| *"Actualiza el archivo para mi Gem de Gemini"* | Regenera tu resumen compacto para usar con cámara frente a la TV (`poe2-gem-export`). |
+| *"Hoy voy a jugar con mi alt"* | Cambia el perfil activo en `profiles/active.yaml` (`poe2-setup`). |
 
 ---
 
@@ -72,7 +86,7 @@ El script:
 
 Antigravity descubre el plugin local `.agents/plugins/poe2-mcp/` únicamente cuando abres este workspace. Si las herramientas (`poe2_currency_prices`, `poe2_currency_check`, `poe2_item_price`, `poe2_wiki_search`, `poe2_wiki_page`, `poe2_db_lookup`, `poe2_pob_decode`, `poe2_pob_compare`, `poe2_parse_item`, etc.) no aparecen de inmediato, recarga o reinicia la aplicación.
 
-> **Referencia portable**: `.agents/mcp_config.json` se mantiene en el repo como plantilla de referencia.
+> **Referencia portable**: `templates/mcp_config.example.json` se mantiene en el repo como ejemplo portable (por si alguna vez prefieres configurarlo manualmente en `~/.gemini/config/mcp_config.json`).
 > **Nota de ligas**: no es necesario fijar `--league` en `mcp_config.json`. Las skills indican siempre pasar la liga desde tu `profiles/<slug>.yaml` activo.
 
 ---

@@ -69,6 +69,21 @@ currency:
     keep_divines_reserved: 0
     liquid_budget_note: "Define aquí qué currency se puede gastar ahora y qué se reserva para fases futuras."
 
+# Datos confirmados manualmente dentro del juego (la web oficial no los expone)
+verified_in_game:
+  updated_at: null
+  resistances:
+    fire: null
+    cold: null
+    lightning: null
+    chaos: null
+  spirit:
+    total: null
+    used: null
+  confirmed_keystones: []
+  main_skill_links: []
+  stash_notes: []
+
 known_limitations:
   - "La web oficial (pathofexile2.com/my-account/characters/<id>) no expone stash, mochila, gemas ni árbol pasivo."
 

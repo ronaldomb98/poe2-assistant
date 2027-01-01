@@ -3,7 +3,7 @@
     "poe2-mcp": {
       "command": "node",
       "args": [
-        "./tools/poe2-mcp-server/dist/index.js"
+        "/ABSOLUTE/PATH/TO/poe2-assistant/tools/poe2-mcp-server/dist/index.js"
       ]
     }
   }
