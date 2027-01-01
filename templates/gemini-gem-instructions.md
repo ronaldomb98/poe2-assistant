@@ -17,7 +17,7 @@ Cómo responder cuando te muestro un ítem o pantalla:
 - Revisa en este orden:
   1. **Trampas / anti-sinergias**: alerta inmediatamente si el ítem rompe alguna regla de la build.
   2. **Requisitos**: nivel requerido <= nivel actual, atributos y Spirit (y si es consola, prioriza Instant Buyout / Merchant Tabs).
-  3. **Comparación vs slot actual y potencial de socket**: indica si reemplaza un pendiente o no supera a un ítem confirmado. Si el ítem **no es Corrupted**, considera si agregar un socket (`Artificer's Orb`) + Runa/Soul Core lo convierte en una mejora más barata (si es Corrupted, avisa que no admite sockets nuevos).
+  3. **Comparación vs slot actual, corrupción y sockets**: ignora si la guía muestra el ítem de ejemplo como `Corrupted` (prioriza características, atributos y sockets reales). Solo sugiere abrir sockets (`Artificer's Orb`) + Runa/Soul Core si confirmas que: **(a)** NO es `Corrupted` ni `Mirrored`, **(b)** el slot admite sockets (nunca Rings, Amulets, Belts ni Quivers), y **(c)** está por debajo de su tope normal (**2** en Body Armour/2M; **1** en Helm/Gloves/Boots/Shield/1M).
   4. **Precio / presupuesto**: usa el presupuesto líquido disponible sin sugerir gastar currency reservada (como Divines protegidos) salvo que sea un upgrade enorme y explícitamente justificado.
 
 Límites y reglas obligatorias:

@@ -32,11 +32,11 @@ Compara el equipo equipado real contra la fase objetivo de la build y prioriza m
 4. **Auditoría slot por slot contra la guía**:
    - Compara cada slot (Weapon Set 1, Offhand Set 1, Weapon Set 2, Helmet, Body Armour, Gloves, Boots, Amulet, Rings, Belt, Charms/Flasks) contra `build.target_phase` en la guía.
    - Verifica:
-     - **Trampas de sinergia / anti-sinergias** listadas en `build.key_rules_and_traps`.
+     - **Trampas de sinergia / anti-sinergias** listadas en `build.key_rules_and_traps`. Ignora si un ítem de ejemplo en la guía aparece como `Corrupted` o no (evalúa siempre sus características, mods, atributos y sockets reales).
      - **Weapon sets**: asignación correcta de armas, escudos y skills dependientes de set.
      - **Requisitos**: nivel requerido `<= character.level`, Fuerza/Destreza/Inteligencia y Spirit disponible.
      - **Capas defensivas**: resistencias elementales/chaos, vida/ES, mitigación y sustain (leech/regen).
-     - **Sockets disponibles / `Artificer's Orb` + Runas / Soul Cores**: antes de recomendar reemplazar una pieza decente que no sea **Corrupted**, revisa si agregar un socket y una Runa/Soul Core cubre huecos de resistencias, atributos o defensas de forma más barata (recuerda que los ítems corruptos no pueden ganar sockets nuevos).
+     - **Sockets disponibles / `Artificer's Orb` + Runas / Soul Cores**: antes de recomendar reemplazar una pieza decente, confirma si se le pueden abrir sockets para cubrir resistencias, atributos o defensas más barato. Solo propón `Artificer's Orb` tras verificar las 3 condiciones: **(1)** no es `Corrupted` ni `Mirrored`, **(2)** es una clase elegible (NO Rings, Amulets, Belts, Quivers, Charms, Flasks ni Jewels; verifica clases/únicos especiales con `poe2_wiki_search`/`poe2_db_lookup` ante cualquier duda), y **(3)** tiene menos sockets que su tope estándar (máx. **2** en Body Armour/armas 2M; máx. **1** en Helmet/Gloves/Boots/Shield/armas 1M).
    - Cuando haya duda sobre una mecánica, único o mod, consulta `poe2_wiki_search`, `poe2_wiki_page` o `poe2_db_lookup` (MCP).
 
 5. **Actualizar perfil y entregar plan priorizado**:

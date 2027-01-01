@@ -28,6 +28,7 @@ Convierte la currency en vivo y encuentra compras concretas en el Trade oficial 
    - **Plataforma consola (`PS5` / `Xbox`)**: exigir siempre **Instant Buyout / Merchant Tabs** (`Trade` asíncrono/compra directa) y evitar listados manuales por whisper salvo petición explícita.
    - **Nivel**: filtrar `Required Level <= character.level` (salvo que el usuario pida pre-compra para futuros niveles).
    - **Trampas de sinergia**: excluir bases, únicos o corrupciones prohibidas por `build.key_rules_and_traps`.
+   - **Estado `Corrupted` (ignorar por defecto)**: no repliques si un ítem de ejemplo en la guía aparece como `Corrupted` o no; deja el filtro `Corrupted` **sin restringir** por defecto. Prioriza siempre características, mods, atributos, sockets actuales y precio. Solo filtra `Corrupted: No` cuando vayas a **modificar** el ítem después de comprarlo (abrir sockets con `Artificer's Orb`, subir calidad, craftear o aplicar anoint/enchant) porque esa vía salga más barata o mejor en total.
    - **Prioridad defensiva**: consulta `verified_in_game.resistances` y atributos confirmados en el perfil para priorizar los mods que realmente faltan al buscar ítems raros.
    - **Precio máximo**: respetar el presupuesto líquido disponible (y el tope por slot si se define).
 
@@ -35,9 +36,12 @@ Convierte la currency en vivo y encuentra compras concretas en el Trade oficial 
    - **Regla de subagentes**: puedes consultar las tasas de mercado (`poe2_currency_prices` / `poe2_currency_check` o un subagente `research`) en paralelo mientras `browser` prepara los filtros, pero usa máximo **1 instancia simultánea** de `browser` en Trade (búsquedas secuenciales ordenadas) para evitar rate-limits (HTTP 429) y CAPTCHAs.
    - Evalúa las mejores opciones por relación calidad/precio, verificando atributos requeridos, sockets/corrupciones y resistencias.
    - **Optimización con Sockets (`Artificer's Orb`) + Runas / Soul Cores**:
-     - No descartes ítems **no corruptos** (o con sockets vacíos) más baratos solo porque les falte un poco de resistencia, atributo o defensa si abrir un socket con `Artificer's Orb` y poner una Runa o Soul Core cubre esa brecha.
-     - Verifica siempre si el ítem es **Corrupted** (no puede recibir nuevos sockets con `Artificer's Orb`).
-     - Compara el **costo real total (`ítem + Artificer's Orb + Runa/Soul Core`)** contra comprar una pieza ya terminada/cappeada, y recomienda la opción más rentable dentro del presupuesto.
+     - No descartes ítems **no corruptos** (o con sockets vacíos) más baratos solo porque les falte un poco de resistencia, atributo o defensa si abrir un socket con `Artificer's Orb` y poner una Runa o Soul Core cubre esa brecha. Un ítem `Corrupted` también es totalmente válido (y a menudo más barato) si ya trae los stats y sockets necesarios.
+     - **Checklist obligatorio antes de recomendar abrir sockets con `Artificer's Orb`**:
+       1. **Estado modificable**: confirma que el ítem **NO** sea `Corrupted` ni `Mirrored` (si lo es, no admite sockets nuevos; solo cuentan los que ya tiene).
+       2. **Clase elegible**: confirma que el tipo de ítem acepta `Artificer's Orb` (NO aplica a **Rings, Amulets, Belts, Quivers, Charms, Flasks ni Jewels**). Para clases especiales o únicos con reglas particulares (ej. Focus, Wand, Sceptre o únicos especiales), verifícalo antes con `poe2_wiki_search` / `poe2_db_lookup`.
+       3. **Capacidad disponible (`sockets actuales < tope estándar`)**: comprueba cuántos sockets tiene ya el ítem frente al máximo normal de `Artificer's Orb` (**máx. 2** en Body Armour y armas de 2 manos; **máx. 1** en Helmets, Gloves, Boots, Shields/Bucklers y armas de 1 mano). Nunca sugieras abrir un socket en un ítem que ya alcanzó su tope.
+       4. **Comparación de costo real**: compara `ítem + Artificer's Orb(s) + Runa/Soul Core` contra comprar un ítem (corrupto o no) que ya venga con los stats/sockets cerrados, y recomienda la opción más rentable dentro del presupuesto.
 
 5. **Presentar propuesta de compra (SIN ejecutar compras)**:
    - Devuelve una tabla clara con:
