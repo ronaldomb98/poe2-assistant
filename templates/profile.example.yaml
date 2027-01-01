@@ -1,0 +1,75 @@
+# Plantilla de perfil local para PoE2 Asistente
+# Copia este archivo a profiles/<slug>.yaml (ignorado por Git) y apunta profiles/active.yaml hacia él.
+
+schema_version: 1
+updated_at: "YYYY-MM-DD"
+
+player:
+  account: "tu_usuario#0000"
+  platform: "PS5" # PS5 | Xbox | PC
+  trade_preferences:
+    prefer_instant_buyout: true # Obligatorio/recomendado en consola (Merchant Tabs)
+    avoid_whisper_only: true
+    max_item_level_equals_char_level: true
+
+character:
+  name: "NombrePersonaje"
+  level: 1
+  class: "Clase"
+  ascendancy: "Ascendencia"
+  league: "Nombre de la Liga Actual"
+  viewer_url: "https://pathofexile2.com/my-account/characters/<character_id>"
+  other_characters:
+    - name: "AltOpcional"
+      level: 1
+      ascendancy: "AscendenciaAlt"
+      league: "Nombre de la Liga Actual"
+      viewer_url: "https://pathofexile2.com/my-account/characters/<alt_id>"
+
+build:
+  name: "Nombre de la Build"
+  guide_url: "https://mobalytics.gg/poe-2/builds/ejemplo"
+  target_phase: "FASE OBJETIVO"
+  my_builds_url: "https://pathofexile2.com/build/<build_id>"
+  weapon_sets:
+    set_1: "Arma principal + Offhand (requisitos si aplica)"
+    set_2: "Arma secundaria / utilidad"
+    global_rules:
+      - "Ejemplo: mantener skill de grito/buff en todos los weapon sets."
+  key_rules_and_traps:
+    - "Describe aquí anti-sinergias, únicos prohibidos o interacciones delicadas."
+    - "Indica keystones o requisitos críticos de atributos / Spirit."
+  stat_priorities:
+    - "Ejemplo: Vida máxima y resistencias elementales al tope"
+    - "Ejemplo: Daño principal de la build / velocidad de ataque o casteo"
+    - "Ejemplo: Atributos necesarios para equipo y gemas"
+
+equipment:
+  confirmed_upgrades:
+    - slot: "Weapon Set 1"
+      item: "Nombre del ítem"
+      notes: "Rolls clave o motivo por el cual no se debe reemplazar aún"
+  pending_replacements:
+    - slot: "Offhand Set 1"
+      current: "vacío"
+      goal: "Qué buscar para este slot"
+  notes: []
+
+currency:
+  rates_reference:
+    source: "poe2scout / poe.ninja"
+    updated_at: "YYYY-MM-DD"
+    divine_to_exalted: 0
+    chaos_to_exalted: 0
+  balances:
+    divine: 0
+    exalted: 0
+    chaos: 0
+  budget_rules:
+    keep_divines_reserved: 0
+    liquid_budget_note: "Define aquí qué currency se puede gastar ahora y qué se reserva para fases futuras."
+
+known_limitations:
+  - "La web oficial (pathofexile2.com/my-account/characters/<id>) no expone stash, mochila, gemas ni árbol pasivo."
+
+gem_export_path: "profiles/<slug>-gemini-gem.md"

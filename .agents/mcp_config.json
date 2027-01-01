@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "poe2": {
+      "command": "node",
+      "args": [
+        "./tools/poe2-mcp-server/dist/index.js"
+      ]
+    }
+  }
+}

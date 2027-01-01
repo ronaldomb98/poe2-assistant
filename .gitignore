@@ -1,0 +1,20 @@
+# Perfiles y datos personales (nunca subir a GitHub)
+profiles/*
+!profiles/.gitkeep
+
+# MCP local compilado
+tools/poe2-mcp-server/
+
+# Archivos temporales, builds exportadas, filtros y credenciales
+*.build
+*.filter
+.env
+.env.*
+*.key
+*.pem
+*.log
+*.tmp
+tmp/
+.cache/
+node_modules/
+.DS_Store
