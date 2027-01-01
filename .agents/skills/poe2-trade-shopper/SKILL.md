@@ -35,6 +35,7 @@ Convierte la currency en vivo y encuentra compras concretas en el Trade oficial 
 4. **Buscar y curar opciones en `pathofexile2.com/trade` (redirige a `pathofexile.com/trade2`)**:
    - **Regla de subagentes**: puedes consultar las tasas de mercado (`poe2_currency_prices` / `poe2_currency_check` o un subagente `research`) en paralelo mientras `browser` prepara los filtros, pero usa máximo **1 instancia simultánea** de `browser` en Trade (búsquedas secuenciales ordenadas) para evitar rate-limits (HTTP 429) y CAPTCHAs.
    - Evalúa las mejores opciones por relación calidad/precio, verificando atributos requeridos, sockets/corrupciones y resistencias.
+   - **Captura de enlaces exactos**: después de aplicar todos los filtros en cada búsqueda, copia siempre la **URL exacta de la barra de direcciones** (ej. `https://www.pathofexile.com/trade2/search/poe2/<League>/<query_id>`), junto con el nombre exacto del ítem y el usuario vendedor (handle), para poder localizar la publicación sin ambigüedad.
    - **Optimización con Sockets (`Artificer's Orb`) + Runas / Soul Cores**:
      - No descartes ítems **no corruptos** (o con sockets vacíos) más baratos solo porque les falte un poco de resistencia, atributo o defensa si abrir un socket con `Artificer's Orb` y poner una Runa o Soul Core cubre esa brecha. Un ítem `Corrupted` también es totalmente válido (y a menudo más barato) si ya trae los stats y sockets necesarios.
      - **Checklist obligatorio antes de recomendar abrir sockets con `Artificer's Orb`**:
@@ -44,12 +45,13 @@ Convierte la currency en vivo y encuentra compras concretas en el Trade oficial 
        4. **Comparación de costo real**: compara `ítem + Artificer's Orb(s) + Runa/Soul Core` contra comprar un ítem (corrupto o no) que ya venga con los stats/sockets cerrados, y recomienda la opción más rentable dentro del presupuesto.
 
 5. **Presentar propuesta de compra (SIN ejecutar compras)**:
-   - Devuelve una tabla clara con:
-     - Slot y nombre del ítem
-     - Mods clave, sockets/corrupción y nivel requerido
-     - Tipo de listado (`Instant Buyout` / `Whisper`)
-     - Precio unitario (en Ex / Chaos / Divine) y costo extra de `Artificer's Orb` / Runa / Soul Core si aplica
-     - Enlace directo al listado o búsqueda en Trade
+   - Devuelve una **única tabla Markdown** donde el enlace exacto vaya **siempre incluido en su propia columna** en cada fila (nunca separado en una lista debajo de la tabla):
+
+     | Slot / Ítem (Vendedor) | Mods clave / Sockets / Corrupción / Lv | Tipo | Precio (+ extra socket/runa) | Enlace exacto |
+     | --- | --- | --- | --- | --- |
+     | ... | ... | `Instant Buyout` / `Whisper` | ... | `[Ver en Trade](<url_exacta>)` |
+
+   - **Regla de enlaces exactos**: cada `[Ver en Trade](...)` debe ser la URL literal devuelta por la búsqueda ejecutada (`.../trade2/search/poe2/<League>/<query_id>` con todos los filtros aplicados). **Prohibido** usar enlaces genéricos (como `https://pathofexile2.com/trade`) o inventar/adivinar IDs de consulta. Si no se pudo obtener la URL exacta, indícalo explícitamente en esa celda en lugar de inventar un enlace.
    - Incluye siempre al final un bloque **`Resumen Antes → Después`**:
      - **Currency**: saldo inicial → gasto total (ítems + `Artificer's Orb`/Runas si aplican) → saldo final (confirmando que las reservas protegidas siguen intactas).
      - **Cambios exactos** (usando `verified_in_game` si está completo, o delta directo pieza vs pieza): resistencias (Fire/Cold/Lightning/Chaos), atributos, Spirit y stats clave ya sumando las Runas/Soul Cores recomendadas.
