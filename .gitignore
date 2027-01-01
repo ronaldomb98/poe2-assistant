@@ -2,8 +2,9 @@
 profiles/*
 !profiles/.gitkeep
 
-# MCP local compilado
+# MCP local compilado y configuración local del plugin de workspace
 tools/poe2-mcp-server/
+.agents/plugins/poe2-mcp/mcp_config.json
 
 # Archivos temporales, builds exportadas, filtros y credenciales
 *.build

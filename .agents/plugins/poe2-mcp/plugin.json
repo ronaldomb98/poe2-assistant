@@ -1,0 +1,6 @@
+{
+  "name": "poe2-mcp",
+  "displayName": "PoE2 MCP Server",
+  "description": "Local Path of Exile 2 MCP server (poe.ninja, poe2scout, poe2wiki.net, poe2db.tw, PoB2) scoped to this workspace.",
+  "repository": "https://github.com/sergeyklay/poe2-mcp-server"
+}

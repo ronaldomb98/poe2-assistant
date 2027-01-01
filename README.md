@@ -15,11 +15,13 @@ Sirve para:
 | --- | --- | --- |
 | `AGENTS.md` | Sí | Reglas siempre activas (ToS de GGG, confirmación obligatoria, lectura de perfil activo, consola/Instant Buyout, privacidad). |
 | `.agents/skills/*/SKILL.md` | Sí | 5 flujos reutilizables para cualquier jugador, liga o build. |
-| `.agents/mcp_config.json` | Sí | Referencia portable del MCP `sergeyklay/poe2-mcp-server`. |
-| `scripts/setup-mcp.sh` | Sí | Clona, compila y te muestra la configuración lista para `~/.gemini/config/mcp_config.json`. |
+| `.agents/mcp_config.json` | Sí | Plantilla portable de referencia del MCP `sergeyklay/poe2-mcp-server`. |
+| `.agents/plugins/poe2-mcp/plugin.json` | Sí | Plugin de workspace que activa el MCP únicamente dentro de este repositorio. |
+| `scripts/setup-mcp.mjs` | Sí | Script multiplataforma (macOS/Windows/Linux) que clona, compila y genera el `mcp_config.json` local del plugin. |
 | `templates/` | Sí | Plantilla YAML de perfil (`profile.example.yaml`) e instrucciones para Gemini Gem (`gemini-gem-instructions.md`). |
 | `profiles/*` | **No** (`.gitignore`) | Tus perfiles reales (`active.yaml`, `<slug>.yaml` y `<slug>-gemini-gem.md`). Solo `profiles/.gitkeep` entra en Git. |
 | `tools/poe2-mcp-server/` | **No** (`.gitignore`) | Instalación y compilación local del servidor MCP. |
+| `.agents/plugins/poe2-mcp/mcp_config.json` | **No** (`.gitignore`) | Configuración local generada con la ruta absoluta de tu máquina. |
 
 ---
 
@@ -58,18 +60,22 @@ Sirve para:
 
 ## Instalación del MCP (`sergeyklay/poe2-mcp-server`)
 
-El repositorio [`sergeyklay/poe2-mcp-server`](https://github.com/sergeyklay/poe2-mcp-server) no está publicado en npm (`"private": true`), requiere **Node.js >= 22** y se ejecuta localmente compilando `dist/index.js`.
+El repositorio [`sergeyklay/poe2-mcp-server`](https://github.com/sergeyklay/poe2-mcp-server) no está publicado en npm (`"private": true`), requiere **Node.js ≥ 22** y se ejecuta localmente compilando `dist/index.js`.
 
-1. Ejecuta el script de instalación incluido:
-   ```bash
-   ./scripts/setup-mcp.sh
-   ```
-   Esto clona el repo en `tools/poe2-mcp-server/` (ignorado por Git), instala dependencias y corre `npm run build`.
-2. **Actívalo en Antigravity**:
-   - `.agents/mcp_config.json` queda en el repo como configuración de referencia portable.
-   - Antigravity carga servidores MCP activos desde `~/.gemini/config/mcp_config.json` (global) o desde un plugin. Copia el bloque JSON con la ruta absoluta que imprime `./scripts/setup-mcp.sh` dentro de tu `~/.gemini/config/mcp_config.json` y reinicia/recarga los MCP Servers.
-   - El servidor ofrece herramientas como `poe2_currency_prices`, `poe2_currency_check`, `poe2_item_price`, `poe2_wiki_search`, `poe2_wiki_page`, `poe2_db_lookup`, `poe2_pob_decode`, `poe2_pob_compare` y `poe2_parse_item`.
+Para dejarlo disponible **solo en este repositorio** (sin tocar `~/.gemini/config/mcp_config.json` global), ejecuta este único comando en **macOS, Windows o Linux**:
 
+```bash
+node scripts/setup-mcp.mjs
+```
+
+El script:
+1. Verifica que tengas **Node.js ≥ 22**.
+2. Clona (o actualiza con `git pull`) el servidor en `tools/poe2-mcp-server/` (ignorado por Git), instala dependencias y ejecuta `npm run build`.
+3. Genera automáticamente `.agents/plugins/poe2-mcp/mcp_config.json` (ignorado por Git) con la ruta absoluta correcta para tu sistema operativo.
+
+Antigravity descubre el plugin local `.agents/plugins/poe2-mcp/` únicamente cuando abres este workspace. Si las herramientas (`poe2_currency_prices`, `poe2_currency_check`, `poe2_item_price`, `poe2_wiki_search`, `poe2_wiki_page`, `poe2_db_lookup`, `poe2_pob_decode`, `poe2_pob_compare`, `poe2_parse_item`, etc.) no aparecen de inmediato, recarga o reinicia la aplicación.
+
+> **Referencia portable**: `.agents/mcp_config.json` se mantiene en el repo como plantilla de referencia.
 > **Nota de ligas**: no es necesario fijar `--league` en `mcp_config.json`. Las skills indican siempre pasar la liga desde tu `profiles/<slug>.yaml` activo.
 
 ---
