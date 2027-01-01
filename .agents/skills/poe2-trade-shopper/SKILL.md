@@ -16,12 +16,13 @@ Convierte la currency en vivo y encuentra compras concretas en el Trade oficial 
    - Lee `profiles/active.yaml` y el YAML del perfil activo.
    - Toma `player.platform`, `character.league`, `character.level`, `currency.balances`, `currency.budget_rules`, `build.key_rules_and_traps` y `equipment.pending_replacements`.
 
-2. **Obtener tasas en vivo y calcular presupuesto líquido**:
+2. **Obtener tasas en vivo y calcular poder de compra real**:
    - Consulta el MCP pasando siempre `league = character.league`:
-     - `poe2_currency_prices` y `poe2_currency_check` para tasas `Divine ↔ Exalted ↔ Chaos`, además de `Artificer's Orb` y las Runas / Soul Cores necesarias si evalúas abrir sockets.
+     - `poe2_currency_prices` y `poe2_currency_check` para tasas `Divine ↔ Exalted ↔ Chaos` (y cualquier otra divisa que reporte el jugador), además de `Artificer's Orb` y las Runas / Soul Cores necesarias si evalúas abrir sockets.
      - `poe2_item_price` para referencias de únicos.
    - Si el MCP no está disponible o falla para la liga activa, consulta `poe2scout.com` o `poe.ninja/poe2` como respaldo.
-   - Convierte el saldo **líquido** a Exalted Orbs respetando estrictamente las reservas protegidas (por ejemplo, Divines reservados para fases de nivel superior).
+   - Calcula el **poder de compra total** sumando todas las divisas reportadas en una misma unidad comparable (equivalente en Exalted, Chaos y Divine), separando claramente el **saldo líquido disponible** de las **reservas protegidas** (`budget_rules`).
+   - Al comparar listados de Trade en distintas divisas (`Divine` vs `Exalted` vs `Chaos`), **normaliza siempre el precio real** a una misma unidad según las tasas en vivo.
 
 3. **Aplicar filtros obligatorios antes de buscar**:
    - **Liga**: usar exactamente `character.league`.
@@ -35,6 +36,10 @@ Convierte la currency en vivo y encuentra compras concretas en el Trade oficial 
 4. **Buscar y curar opciones en `pathofexile2.com/trade` (redirige a `pathofexile.com/trade2`)**:
    - **Regla de subagentes**: puedes consultar las tasas de mercado (`poe2_currency_prices` / `poe2_currency_check` o un subagente `research`) en paralelo mientras `browser` prepara los filtros, pero usa máximo **1 instancia simultánea** de `browser` en Trade (búsquedas secuenciales ordenadas) para evitar rate-limits (HTTP 429) y CAPTCHAs.
    - Evalúa las mejores opciones por relación calidad/precio, verificando atributos requeridos, sockets/corrupciones y resistencias.
+   - **Optimización de Divisas (`Currency Exchange`)**:
+     - **Subir de divisa (ej. `Ex`/`Chaos` → `Divine`)**: no descartes una publicación mejor (o más barata al cambio) solo porque esté en `Divine` u otra divisa que no tengas en cantidad exacta; si el poder de compra disponible alcanza convirtiendo tus otras divisas, inclúyela indicando exactamente qué vender y cuánto comprar.
+     - **Romper / cambiar divisa (ej. `Divine` → `Ex`/`Chaos` o `Chaos` ↔ `Ex`)**: si vender una divisa grande para comprar en `Exalted` o `Chaos` sale más barato o permite cubrir varios slots, propón ese cambio con el vuelto estimado.
+     - **Respeto a reservas protegidas**: el plan principal debe respetar siempre `budget_rules`. Si romper o gastar una reserva protegida (ej. un Divine guardado) desbloquea una mejora claramente superior, preséntala aparte como **"Opción alternativa (tocando reserva)"** para que el usuario decida; nunca lo asumas.
    - **Captura de enlaces exactos**: después de aplicar todos los filtros en cada búsqueda, copia siempre la **URL exacta de la barra de direcciones** (ej. `https://www.pathofexile.com/trade2/search/poe2/<League>/<query_id>`), junto con el nombre exacto del ítem y el usuario vendedor (handle), para poder localizar la publicación sin ambigüedad.
    - **Optimización con Sockets (`Artificer's Orb`) + Runas / Soul Cores**:
      - No descartes ítems **no corruptos** (o con sockets vacíos) más baratos solo porque les falte un poco de resistencia, atributo o defensa si abrir un socket con `Artificer's Orb` y poner una Runa o Soul Core cubre esa brecha. Un ítem `Corrupted` también es totalmente válido (y a menudo más barato) si ya trae los stats y sockets necesarios.
@@ -52,8 +57,9 @@ Convierte la currency en vivo y encuentra compras concretas en el Trade oficial 
      | ... | ... | `Instant Buyout` / `Whisper` | ... | `[Ver en Trade](<url_exacta>)` |
 
    - **Regla de enlaces exactos**: cada `[Ver en Trade](...)` debe ser la URL literal devuelta por la búsqueda ejecutada (`.../trade2/search/poe2/<League>/<query_id>` con todos los filtros aplicados). **Prohibido** usar enlaces genéricos (como `https://pathofexile2.com/trade`) o inventar/adivinar IDs de consulta. Si no se pudo obtener la URL exacta, indícalo explícitamente en esa celda en lugar de inventar un enlace.
+   - Si la compra recomendada requiere convertir divisas, añade un bloque **`Plan de Cambio (Currency Exchange)`** paso a paso indicando: divisa a vender → divisa a comprar → tasa en vivo usada (dejando un pequeño margen por el *spread* del exchange) → vuelto estimado.
    - Incluye siempre al final un bloque **`Resumen Antes → Después`**:
-     - **Currency**: saldo inicial → gasto total (ítems + `Artificer's Orb`/Runas si aplican) → saldo final (confirmando que las reservas protegidas siguen intactas).
+     - **Currency**: saldo inicial por divisa → cambios realizados (si aplica) → gasto total (ítems + `Artificer's Orb`/Runas si aplican) → saldo final exacto por divisa (confirmando si las reservas protegidas siguen intactas).
      - **Cambios exactos** (usando `verified_in_game` si está completo, o delta directo pieza vs pieza): resistencias (Fire/Cold/Lightning/Chaos), atributos, Spirit y stats clave ya sumando las Runas/Soul Cores recomendadas.
      - **Impacto estimado en DPS/supervivencia**: distingue siempre explícitamente qué cifras son **exactas** y cuáles son **estimadas** (nunca inventes un `%` exacto de DPS total sin cálculo de PoB2).
    - **Regla estricta**: nunca hagas clic en `Secure Item`, `Whisper`, `Direct Whisper` ni completes transacciones sin confirmación explícita del usuario.
