@@ -36,6 +36,7 @@ Compara el equipo equipado real contra la fase objetivo de la build y prioriza m
      - **Weapon sets**: asignación correcta de armas, escudos y skills dependientes de set.
      - **Requisitos**: nivel requerido `<= character.level`, Fuerza/Destreza/Inteligencia y Spirit disponible.
      - **Capas defensivas**: resistencias elementales/chaos, vida/ES, mitigación y sustain (leech/regen).
+     - **Sockets disponibles / `Artificer's Orb` + Runas / Soul Cores**: antes de recomendar reemplazar una pieza decente que no sea **Corrupted**, revisa si agregar un socket y una Runa/Soul Core cubre huecos de resistencias, atributos o defensas de forma más barata (recuerda que los ítems corruptos no pueden ganar sockets nuevos).
    - Cuando haya duda sobre una mecánica, único o mod, consulta `poe2_wiki_search`, `poe2_wiki_page` o `poe2_db_lookup` (MCP).
 
 5. **Actualizar perfil y entregar plan priorizado**:
@@ -45,4 +46,5 @@ Compara el equipo equipado real contra la fase objetivo de la build y prioriza m
      - **Alta** (mayores ganancias de DPS/supervivencia compatibles con el nivel actual)
      - **Media** (optimización de stats/resistencias)
      - **Esperar a mayor nivel** (ítems de fases futuras o que exceden el nivel actual)
+   - En cada mejora propuesta, muestra los **deltas exactos** (resistencias, atributos, Spirit o stats pieza vs pieza cuando haya datos en `verified_in_game`) y separa explícitamente cualquier impacto **estimado** de DPS/supervivencia (sin inventar `%` exactos sin PoB2).
    - Si el usuario quiere precios o enlaces de compra, continúa con `poe2-trade-shopper`.

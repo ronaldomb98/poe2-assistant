@@ -24,7 +24,7 @@ Genera un resumen compacto y escaneable listo para subir al conocimiento de un *
      3. **Weapon Sets**: configuración de Set 1, Set 2 y skills globales.
      4. **Equipo confirmado (NO reemplazar por error)**: resumen breve con rolls clave.
      5. **Pendientes de reemplazo**: slots vacíos o piezas a mejorar primero.
-     6. **Prioridad de stats para drops y Trade**: qué mirar primero al apuntar la cámara a un ítem, filtro de nivel y `Instant Buyout` si es consola.
+     6. **Prioridad de stats para drops y Trade**: qué mirar primero al apuntar la cámara a un ítem, filtro de nivel, `Instant Buyout` si es consola, y potencial de **sockets + Runas / Soul Cores** (`Artificer's Orb`) en ítems no corruptos.
      7. **Currency y presupuesto**: saldos, tasa de referencia, presupuesto líquido y reservas protegidas.
      8. **Estado confirmado en juego y puntos ciegos**: incluye los datos ya llenados en `verified_in_game` (resistencias, Spirit, keystones/gemas confirmadas) y señala explícitamente qué campos siguen sin confirmar (recordando que la web no expone stash, mochila, gemas ni árbol pasivo).
 
