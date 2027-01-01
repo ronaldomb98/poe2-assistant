@@ -8,18 +8,20 @@ description: >-
 
 # PoE2 Onboarding
 
-Da de alta a un jugador nuevo, agrega un personaje o cambia la build activa sin tocar código ni skills.
+Da de alta un personaje/build adicional o cambia el perfil activo sin tocar código ni skills.
+
+> **¿Recién clonaste el repo?** Si faltan `.agents/plugins/poe2-mcp/mcp_config.json` **y** `profiles/active.yaml`, ejecuta primero la skill `poe2-setup`, que instala el plugin local del MCP, guía el inicio de sesión en `pathofexile2.com` y crea el primer perfil.
 
 ## Pasos
 
 1. **Verificar si ya existen perfiles**:
    - Revisa `profiles/` y `profiles/active.yaml`.
-   - Si el usuario solo quiere cambiar a un perfil existente, actualiza `profiles/active.yaml` (`active_profile` y `gem_export`) y termina verificando con `git status`.
+   - Si el usuario solo quiere cambiar a un perfil existente, actualiza `profiles/active.yaml` (`active_profile` y `gem_export`) y termina verificando con `git status --ignored -s`.
 
 2. **Recopilar datos mínimos** (pregunta solo lo que falte):
    - Plataforma: `PS5`, `Xbox` o `PC`.
    - Cuenta PoE2 (ej. `usuario#1234`) y liga actual.
-   - Nombre del personaje y URL del visor oficial (`https://pathofexile2.com/my-account/characters/<id>`).
+   - Personaje: puedes pedir el nombre/URL del visor (`https://pathofexile2.com/my-account/characters/<id>`) o abrir `https://pathofexile2.com/my-account/characters` para que el usuario lo seleccione de la lista.
    - URL de la guía objetivo (Mobalytics, Maxroll, `pobb.in`, `poe.ninja/poe2/pob` o similar) y nombre de la fase objetivo.
    - URL opcional de `My Builds` (`https://pathofexile2.com/build/<id>`).
    - Currency actual disponible y reglas de reserva (ej. cuántos Divines mantener intactos).

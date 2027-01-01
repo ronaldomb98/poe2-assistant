@@ -14,7 +14,7 @@ Sirve para:
 | Ruta | En Git | Propósito |
 | --- | --- | --- |
 | `AGENTS.md` | Sí | Reglas siempre activas (ToS de GGG, confirmación obligatoria, lectura de perfil activo, consola/Instant Buyout, privacidad). |
-| `.agents/skills/*/SKILL.md` | Sí | 5 flujos reutilizables para cualquier jugador, liga o build. |
+| `.agents/skills/*/SKILL.md` | Sí | 6 flujos reutilizables para cualquier jugador, liga o build. |
 | `.agents/mcp_config.json` | Sí | Plantilla portable de referencia del MCP `sergeyklay/poe2-mcp-server`. |
 | `.agents/plugins/poe2-mcp/plugin.json` | Sí | Plugin de workspace que activa el MCP únicamente dentro de este repositorio. |
 | `scripts/setup-mcp.mjs` | Sí | Script multiplataforma (macOS/Windows/Linux) que clona, compila y genera el `mcp_config.json` local del plugin. |
@@ -27,34 +27,32 @@ Sirve para:
 
 ## Skills incluidas
 
-1. **`poe2-onboarding`**: da de alta a un jugador nuevo, agrega un personaje/build o cambia el perfil activo en `profiles/active.yaml`.
-2. **`poe2-build-audit`**: refresca el equipo desde `pathofexile2.com/my-account/characters/<id>` (o texto copiado con `Ctrl+C`), compara contra la fase objetivo, revisa trampas de sinergia/requisitos y prioriza mejoras.
-3. **`poe2-trade-shopper`**: convierte currency con tasas en vivo (`poe2scout` / `poe.ninja` vía MCP o web), busca en `pathofexile2.com/trade` respetando plataforma y nivel, y propone compras sin tocar tus reservas ni ejecutar `Secure Item` / `Whisper`.
-4. **`poe2-build-sync`**: prepara y sube archivos `.build` a `https://pathofexile2.com/my-account/builds/upload` y sincroniza `Item Filters` en `my-account/item-filters` sin borrar builds previas.
-5. **`poe2-gem-export`**: genera `profiles/<slug>-gemini-gem.md` listo para subir al conocimiento de un Gem en Gemini.
+1. **`poe2-setup`**: configuración inicial guiada tras clonar el repo (instala el plugin local `poe2-mcp`, guía el login en `pathofexile2.com`, te deja elegir tu personaje desde tu cuenta, lee la guía y crea tu primer perfil).
+2. **`poe2-onboarding`**: agrega un personaje/build adicional o cambia el perfil activo en `profiles/active.yaml`.
+3. **`poe2-build-audit`**: refresca el equipo desde `pathofexile2.com/my-account/characters/<id>` (o texto copiado con `Ctrl+C`), compara contra la fase objetivo, revisa trampas de sinergia/requisitos y prioriza mejoras.
+4. **`poe2-trade-shopper`**: convierte currency con tasas en vivo (`poe2scout` / `poe.ninja` vía MCP o web), busca en `pathofexile2.com/trade` respetando plataforma y nivel, y propone compras sin tocar tus reservas ni ejecutar `Secure Item` / `Whisper`.
+5. **`poe2-build-sync`**: prepara y sube archivos `.build` a `https://pathofexile2.com/my-account/builds/upload` y sincroniza `Item Filters` en `my-account/item-filters` sin borrar builds previas.
+6. **`poe2-gem-export`**: genera `profiles/<slug>-gemini-gem.md` listo para subir al conocimiento de un Gem en Gemini.
 
 ---
 
 ## Onboarding en 2 minutos (usuario nuevo)
 
-1. **Clona el repositorio**:
+1. **Clona el repositorio** y ábrelo en Antigravity:
    ```bash
    git clone <url-de-tu-repo>
    cd <nombre-del-repo>
    ```
-2. **Crea tu perfil local** (ignorado automáticamente por Git):
-   - Opción rápida: copia `templates/profile.example.yaml` a `profiles/mi-build.yaml`, completa tus datos y crea `profiles/active.yaml`:
-     ```yaml
-     active_profile: profiles/mi-build.yaml
-     gem_export: profiles/mi-build-gemini-gem.md
-     ```
-   - Opción guiada: abre el workspace en Antigravity y pide *"Haz onboarding de mi personaje de PoE2"*. Se activará la skill `poe2-onboarding`.
-3. **(Opcional) Instala el servidor MCP de datos en vivo**: mira la sección siguiente.
-4. **Verifica privacidad antes de cualquier commit**:
-   ```bash
-   git status --ignored -s
+2. **Ejecuta la configuración guiada**: en el chat de Antigravity escribe *"Ejecuta `poe2-setup`"*. Esa skill:
+   - Verifica `Node.js ≥ 22` e instala el plugin local del MCP (`node scripts/setup-mcp.mjs`, solo para este repo).
+   - Abre `pathofexile2.com/my-account/characters` para que inicies sesión directamente en el navegador (sin compartir contraseñas).
+   - Lista tus personajes para que elijas cuál activar.
+   - Pide tu plataforma, URL de build y currency, y crea tu primer perfil local (`profiles/<slug>.yaml` + `profiles/active.yaml`), además de verificar con `git status --ignored -s` que nada personal se suba a Git.
+3. **Alternativa manual** (si prefieres llenar archivos sin login guiado): copia `templates/profile.example.yaml` a `profiles/mi-build.yaml`, completa tus datos, crea `profiles/active.yaml` y corre `node scripts/setup-mcp.mjs`.
+   ```yaml
+   active_profile: profiles/mi-build.yaml
+   gem_export: profiles/mi-build-gemini-gem.md
    ```
-   Confirma que todos tus archivos en `profiles/` (excepto `profiles/.gitkeep`) aparezcan como ignorados (`!!`).
 
 ---
 
