@@ -14,7 +14,7 @@ Sirve para:
 | Ruta | En Git | Propósito |
 | --- | --- | --- |
 | `AGENTS.md` | Sí | Reglas siempre activas (ToS de GGG, confirmación obligatoria, lectura de perfil activo, consola/Instant Buyout, privacidad). |
-| `.agents/skills/*/SKILL.md` | Sí | 6 flujos reutilizables para cualquier jugador, liga o build. |
+| `.agents/skills/*/SKILL.md` | Sí | 5 flujos reutilizables para cualquier jugador, liga o build. |
 | `.agents/mcp_config.json` | Sí | Plantilla portable de referencia del MCP `sergeyklay/poe2-mcp-server`. |
 | `.agents/plugins/poe2-mcp/plugin.json` | Sí | Plugin de workspace que activa el MCP únicamente dentro de este repositorio. |
 | `scripts/setup-mcp.mjs` | Sí | Script multiplataforma (macOS/Windows/Linux) que clona, compila y genera el `mcp_config.json` local del plugin. |
@@ -27,12 +27,11 @@ Sirve para:
 
 ## Skills incluidas
 
-1. **`poe2-setup`**: configuración inicial guiada tras clonar el repo (instala el plugin local `poe2-mcp`, guía el login en `pathofexile2.com`, te deja elegir tu personaje desde tu cuenta, lee la guía y crea tu primer perfil).
-2. **`poe2-onboarding`**: agrega un personaje/build adicional o cambia el perfil activo en `profiles/active.yaml`.
-3. **`poe2-build-audit`**: refresca el equipo desde `pathofexile2.com/my-account/characters/<id>` (o texto copiado con `Ctrl+C`), compara contra la fase objetivo, revisa trampas de sinergia/requisitos y prioriza mejoras.
-4. **`poe2-trade-shopper`**: convierte currency con tasas en vivo (`poe2scout` / `poe.ninja` vía MCP o web), busca en `pathofexile2.com/trade` respetando plataforma y nivel, y propone compras sin tocar tus reservas ni ejecutar `Secure Item` / `Whisper`.
-5. **`poe2-build-sync`**: prepara y sube archivos `.build` a `https://pathofexile2.com/my-account/builds/upload` y sincroniza `Item Filters` en `my-account/item-filters` sin borrar builds previas.
-6. **`poe2-gem-export`**: genera `profiles/<slug>-gemini-gem.md` listo para subir al conocimiento de un Gem en Gemini.
+1. **`poe2-setup`**: punto de entrada único: instala el plugin local `poe2-mcp`, guía el login en `pathofexile2.com`, te deja elegir tu personaje desde tu cuenta, lee la guía, crea perfiles y también permite agregar o cambiar el perfil activo en `profiles/active.yaml`.
+2. **`poe2-build-audit`**: refresca el equipo desde `pathofexile2.com/my-account/characters/<id>` (o texto copiado con `Ctrl+C`), compara contra la fase objetivo, revisa trampas de sinergia/requisitos y prioriza mejoras.
+3. **`poe2-trade-shopper`**: convierte currency con tasas en vivo (`poe2scout` / `poe.ninja` vía MCP o web), busca en `pathofexile2.com/trade` respetando plataforma y nivel, y propone compras sin tocar tus reservas ni ejecutar `Secure Item` / `Whisper`.
+4. **`poe2-build-sync`**: prepara y sube archivos `.build` a `https://pathofexile2.com/my-account/builds/upload` y sincroniza `Item Filters` en `my-account/item-filters` sin borrar builds previas.
+5. **`poe2-gem-export`**: genera `profiles/<slug>-gemini-gem.md` listo para subir al conocimiento de un Gem en Gemini.
 
 ---
 
@@ -98,7 +97,7 @@ No necesitas editar reglas ni skills:
    active_profile: profiles/<nuevo-slug>.yaml
    gem_export: profiles/<nuevo-slug>-gemini-gem.md
    ```
-2. Si es un personaje o build nueva, pide *"Agrega un nuevo personaje/build con `poe2-onboarding`"*.
+2. Si es un personaje o build nueva, pide *"Agrega un nuevo personaje/build con `poe2-setup`"*.
 
 ---
 

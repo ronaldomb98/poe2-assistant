@@ -14,7 +14,7 @@ Compara el equipo equipado real contra la fase objetivo de la build y prioriza m
 
 1. **Cargar perfil activo**:
    - Lee `profiles/active.yaml` y el YAML apuntado en `active_profile`.
-   - Si no existe perfil activo, cambia a la skill `poe2-onboarding`.
+   - Si no existe perfil activo, cambia a la skill `poe2-setup`.
 
 2. **Refrescar equipo equipado**:
    - Abre la URL `character.viewer_url` (`https://pathofexile2.com/my-account/characters/<id>`) mediante el subagente `browser` para leer el equipo equipado actual, nivel y clase.

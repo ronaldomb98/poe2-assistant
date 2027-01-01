@@ -13,7 +13,7 @@ Estas reglas están siempre activas para cualquier tarea dentro de este workspac
 ## 3. Lectura obligatoria del perfil activo
 - Al iniciar cualquier tarea de PoE2, leer siempre `profiles/active.yaml` y luego el archivo YAML de perfil referenciado (`profiles/<slug>.yaml`).
 - Usar ese perfil como fuente de verdad para: plataforma (`PS5` / `PC` / `Xbox`), cuenta, liga, personaje, nivel actual, build objetivo, fase, trampas de sinergia, equipo y currency/reservas.
-- Si faltan tanto `profiles/active.yaml` como `.agents/plugins/poe2-mcp/mcp_config.json` (repo recién clonado), activar la skill `poe2-setup`. Si solo falta `profiles/active.yaml` o el usuario quiere agregar/cambiar personaje, activar `poe2-onboarding` antes de asumir datos.
+- Si falta `profiles/active.yaml`, el plugin local del MCP no está configurado o el usuario quiere agregar/cambiar personaje o build, activar la skill `poe2-setup` antes de asumir datos.
 
 ## 4. Reglas para consolas (`PS5` / `Xbox`)
 - Si `player.platform` es `PS5` o `Xbox`, priorizar siempre **Instant Buyout / Merchant Tabs** en el Trade oficial (`https://pathofexile2.com/trade`).
@@ -36,8 +36,7 @@ Estas reglas están siempre activas para cualquier tarea dentro de este workspac
 ## 7. Uso del MCP y enrutamiento de skills
 - Cuando se invoquen herramientas `poe2_*` del MCP `poe2-mcp-server`, pasar siempre la `league` del perfil activo (si aplica) para evitar consultas contra una liga por defecto incorrecta.
 - Usar la skill específica en `.agents/skills/` según la tarea:
-  - `poe2-setup`: configuración inicial guiada tras clonar el repo (plugin local del MCP, login en `pathofexile2.com`, selección de personaje, URL de build y primer perfil).
-  - `poe2-onboarding`: agregar un personaje/build adicional o cambiar `profiles/active.yaml`.
+  - `poe2-setup`: punto de entrada único (setup inicial tras clonar, plugin local del MCP, login en `pathofexile2.com`, selección de personaje, alta de builds/perfiles y cambio de `profiles/active.yaml`).
   - `poe2-build-audit`: refrescar equipo equipado, comparar contra la guía y detectar trampas o cuellos de botella.
   - `poe2-trade-shopper`: convertir currency en vivo y buscar mejoras respetando presupuesto y plataforma.
   - `poe2-build-sync`: preparar/subir archivos `.build` y sincronizar `Item Filters`.
