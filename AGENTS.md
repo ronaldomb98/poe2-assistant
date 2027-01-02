@@ -20,7 +20,12 @@ Estas reglas están siempre activas para cualquier tarea dentro de este workspac
 - Evitar listados manuales por whisper salvo que el usuario lo pida expresamente.
 - Filtrar siempre por nivel requerido del ítem `<= character.level` (salvo que el usuario pida pre-compra para niveles futuros).
 
-## 5. Limitaciones conocidas de la web oficial
+## 5. Fidelidad a la build guía (optimizar sin romper la build)
+- Respetar estrictamente el núcleo de la build guía activa (únicos obligatorios, armas/weapon sets, keystones, gemas y stats de sinergia): **nunca** sugerir reemplazar una pieza core por otro tipo de ítem sin avisar. En piezas core, optimizar únicamente **mejores rolls, calidad, sockets o runas del mismo ítem** (o la transición a la siguiente fase prevista por la propia guía).
+- Exprimir al máximo los **slots flexibles/raros** (vida, resistencias, defensas, Spirit y atributos `STR`/`DEX`/`INT`), verificando antes de recomendar cualquier cambio que **no rompe requisitos de atributos, Spirit, weapon sets ni sinergias** necesarios para que la build funcione.
+- Si en algún caso existe una adaptación útil fuera de la guía (ej. ajustar una build de campaña para mapas), presentarla siempre aparte y etiquetada explícitamente como **`Fuera de la guía (opcional)`**, nunca como recomendación principal.
+
+## 6. Limitaciones conocidas de la web oficial
 - La vista oficial de personaje (`https://pathofexile2.com/my-account/characters/<id>`) **no expone**:
   - Stash (alijo)
   - Mochila / inventario
@@ -28,12 +33,12 @@ Estas reglas están siempre activas para cualquier tarea dentro de este workspac
   - Árbol pasivo asignado
 - Nunca inventar ni asumir esos datos; pedir confirmación al usuario cuando afecten una recomendación.
 
-## 6. Privacidad y separación de datos
+## 7. Privacidad y separación de datos
 - Nunca escribir nombres de cuenta, personajes, URLs personales, currency ni resúmenes privados fuera de `profiles/`.
 - Los archivos dentro de `profiles/` (salvo `profiles/.gitkeep`) deben permanecer siempre ignorados por Git.
 - Al crear o modificar archivos públicos (`README.md`, `AGENTS.md`, `templates/`, `.agents/`, `scripts/`), mantenerlos 100% genéricos y reutilizables.
 
-## 7. Uso del MCP y enrutamiento de skills
+## 8. Uso del MCP y enrutamiento de skills
 - Cuando se invoquen herramientas `poe2_*` del MCP `poe2-mcp-server`, pasar siempre la `league` del perfil activo (si aplica) para evitar consultas contra una liga por defecto incorrecta.
 - Usar la skill específica en `.agents/skills/` según la tarea:
   - `poe2-setup`: punto de entrada único (setup inicial tras clonar, plugin local del MCP, login en `pathofexile2.com`, selección de personaje, alta de builds/perfiles y cambio de `profiles/active.yaml`).

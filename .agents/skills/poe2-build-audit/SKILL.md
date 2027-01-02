@@ -30,7 +30,9 @@ Compara el equipo equipado real contra la fase objetivo de la build y prioriza m
    - Cuando una recomendación dependa de un dato aún `null`/vacío en `verified_in_game`, márcalo como "por confirmar en juego".
 
 4. **Auditoría slot por slot contra la guía**:
+   - Separa claramente **piezas core / obligatorias de la guía** (no recomendar cambiarlas por otra pieza; solo evaluar mejores rolls, calidad o sockets/runas del mismo ítem, o cuándo toca pasar a la siguiente fase de la guía) vs **slots flexibles / raros** (donde se optimizan resistencias, vida, defensas, Spirit y atributos).
    - Compara cada slot (Weapon Set 1, Offhand Set 1, Weapon Set 2, Helmet, Body Armour, Gloves, Boots, Amulet, Rings, Belt, Charms/Flasks) contra `build.target_phase` en la guía.
+   - Verifica antes de proponer cualquier cambio que **preserva todos los atributos requeridos (`STR`/`DEX`/`INT`), `Spirit`, weapon sets y sinergias** de la build. Si existe una adaptación útil fuera de la guía, preséntala aparte como **`Fuera de la guía (opcional)`**, nunca como recomendación principal.
    - Verifica:
      - **Trampas de sinergia / anti-sinergias** listadas en `build.key_rules_and_traps`. Ignora si un ítem de ejemplo en la guía aparece como `Corrupted` o no (evalúa siempre sus características, mods, atributos y sockets reales).
      - **Weapon sets**: asignación correcta de armas, escudos y skills dependientes de set.
