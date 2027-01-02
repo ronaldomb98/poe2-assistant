@@ -4,7 +4,7 @@ Estas reglas están siempre activas para cualquier tarea dentro de este workspac
 
 ## 1. Cumplimiento estricto de los ToS de Grinding Gear Games (GGG)
 - **Prohibido automatizar gameplay**: nunca crear, sugerir ni ejecutar bots, scripts de lectura de memoria del cliente, macros multi-acción ni automatización de inputs en el juego.
-- **Alcance permitido**: análisis de builds, auditoría de equipo, consulta de wiki/datos datamineados, economía, búsqueda/comparación en Trade, gestión de archivos `.build` e `Item Filters` oficiales y exportación de resúmenes para uso manual.
+- **Alcance permitido**: análisis de builds, auditoría de equipo, consulta de wiki/datos datamineados, economía, búsqueda/comparación en Trade y gestión de archivos `.build` e `Item Filters` oficiales.
 
 ## 2. Confirmación explícita obligatoria
 - Nunca ejecutar acciones de compra en Trade (`Secure Item`, `Direct Whisper`, `Whisper`, ofertas o intercambios) sin confirmación explícita del usuario.
@@ -40,4 +40,3 @@ Estas reglas están siempre activas para cualquier tarea dentro de este workspac
   - `poe2-build-audit`: refrescar equipo equipado, comparar contra la guía y detectar trampas o cuellos de botella.
   - `poe2-trade-shopper`: convertir currency en vivo y buscar mejoras respetando presupuesto y plataforma.
   - `poe2-build-sync`: preparar/subir archivos `.build` y sincronizar `Item Filters`.
-  - `poe2-gem-export`: generar/actualizar `profiles/<slug>-gemini-gem.md` para el Gem de Gemini en móvil.

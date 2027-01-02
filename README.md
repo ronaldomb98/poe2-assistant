@@ -5,7 +5,6 @@ Asistente reutilizable de **Path of Exile 2 (PoE2)** construido para Antigravity
 Sirve para:
 - Usar hoy con tu personaje principal y cambiar luego a cualquier otro personaje o build sin tocar código ni skills.
 - Clonar el repositorio y empezar a usarlo desde cero en cualquier cuenta (**PS5**, **Xbox** o **PC**).
-- Mantener sincronizado un **Gem de Gemini** en el celular para evaluar drops frente a la TV con cámara o Gemini Live.
 
 ---
 
@@ -14,10 +13,10 @@ Sirve para:
 | Ruta | En Git | Propósito |
 | --- | --- | --- |
 | `AGENTS.md` | Sí | Reglas siempre activas (ToS de GGG, confirmación obligatoria, lectura de perfil activo, consola/Instant Buyout, privacidad). |
-| `.agents/skills/*/SKILL.md` | Sí | 5 flujos reutilizables para cualquier jugador, liga o build. |
+| `.agents/skills/*/SKILL.md` | Sí | 4 flujos reutilizables para cualquier jugador, liga o build. |
 | `scripts/setup-mcp.mjs` | Sí | Script multiplataforma (macOS/Windows/Linux) que clona, compila e instala el plugin `poe2-mcp` en Antigravity. |
-| `templates/` | Sí | Plantilla YAML de perfil (`profile.example.yaml`), ejemplo portable de MCP (`mcp_config.example.json`) e instrucciones para Gemini Gem (`gemini-gem-instructions.md`). |
-| `profiles/*` | **No** (`.gitignore`) | Tus perfiles reales (`active.yaml`, `<slug>.yaml` y `<slug>-gemini-gem.md`). Solo `profiles/.gitkeep` entra en Git. |
+| `templates/` | Sí | Plantilla YAML de perfil (`profile.example.yaml`) y ejemplo portable de MCP (`mcp_config.example.json`). |
+| `profiles/*` | **No** (`.gitignore`) | Tus perfiles reales (`active.yaml` y `<slug>.yaml`). Solo `profiles/.gitkeep` entra en Git. |
 | `tools/poe2-mcp-server/` | **No** (`.gitignore`) | Instalación y compilación local del servidor MCP. |
 
 ---
@@ -32,7 +31,6 @@ No necesitas memorizar nombres de skills. Abre este workspace en Antigravity y p
 | *"Revisa mi personaje y dime qué cambiar primero"* | Audita tu equipo equipado frente a tu build y detecta trampas o huecos (`poe2-build-audit`). |
 | *"Tengo 50 Ex y 5 Chaos, búscame un escudo en Trade"* | Convierte currency en vivo y busca opciones respetando plataforma y nivel (`poe2-trade-shopper`). |
 | *"Sube este `.build` a mi cuenta"* | Carga el archivo en `My Builds` o sincroniza `Item Filters` sin borrar nada (`poe2-build-sync`). |
-| *"Actualiza el archivo para mi Gem de Gemini"* | Regenera tu resumen compacto para usar con cámara frente a la TV (`poe2-gem-export`). |
 | *"Hoy voy a jugar con mi alt"* | Cambia el perfil activo en `profiles/active.yaml` (`poe2-setup`). |
 
 ---
@@ -43,7 +41,6 @@ No necesitas memorizar nombres de skills. Abre este workspace en Antigravity y p
 2. **`poe2-build-audit`**: refresca el equipo desde `pathofexile2.com/my-account/characters/<id>` (o texto copiado con `Ctrl+C`), compara contra la fase objetivo, revisa trampas de sinergia/requisitos y prioriza mejoras.
 3. **`poe2-trade-shopper`**: convierte currency con tasas en vivo (`poe2scout` / `poe.ninja` vía MCP o web), busca en `pathofexile2.com/trade` respetando plataforma y nivel, y propone compras sin tocar tus reservas ni ejecutar `Secure Item` / `Whisper`.
 4. **`poe2-build-sync`**: prepara y sube archivos `.build` a `https://pathofexile2.com/my-account/builds/upload` y sincroniza `Item Filters` en `my-account/item-filters` sin borrar builds previas.
-5. **`poe2-gem-export`**: genera `profiles/<slug>-gemini-gem.md` listo para subir al conocimiento de un Gem en Gemini.
 
 ---
 
@@ -62,7 +59,6 @@ No necesitas memorizar nombres de skills. Abre este workspace en Antigravity y p
 3. **Alternativa manual** (si prefieres llenar archivos sin login guiado): copia `templates/profile.example.yaml` a `profiles/mi-build.yaml`, completa tus datos, crea `profiles/active.yaml` y corre `node scripts/setup-mcp.mjs`.
    ```yaml
    active_profile: profiles/mi-build.yaml
-   gem_export: profiles/mi-build-gemini-gem.md
    ```
 
 ---
@@ -104,22 +100,11 @@ Abre un chat nuevo o recarga Antigravity para que aparezcan las herramientas (`p
 
 No necesitas editar reglas ni skills:
 
-1. Si el otro personaje ya tiene su YAML en `profiles/`, edita `profiles/active.yaml` para apuntar al nuevo archivo y su exportación de Gem:
+1. Si el otro personaje ya tiene su YAML en `profiles/`, edita `profiles/active.yaml` para apuntar al nuevo archivo:
    ```yaml
    active_profile: profiles/<nuevo-slug>.yaml
-   gem_export: profiles/<nuevo-slug>-gemini-gem.md
    ```
 2. Si es un personaje o build nueva, pide *"Agrega un nuevo personaje/build con `poe2-setup`"*.
-
----
-
-## Configurar el Gem de Gemini en el celular
-
-1. Genera o actualiza tu resumen compacto ejecutando la skill `poe2-gem-export` (crea `profiles/<slug>-gemini-gem.md`).
-2. En **Gemini** (web o app), crea un nuevo **Gem**.
-3. Copia el texto de [`templates/gemini-gem-instructions.md`](templates/gemini-gem-instructions.md) y pégalo en **Instrucciones**.
-4. En **Conocimiento (Knowledge)**, sube tu archivo local `profiles/<slug>-gemini-gem.md`.
-5. Cuando subas de nivel o cambies equipo importante, vuelve a correr `poe2-gem-export` y reemplaza el archivo adjunto en el Gem.
 
 ---
 

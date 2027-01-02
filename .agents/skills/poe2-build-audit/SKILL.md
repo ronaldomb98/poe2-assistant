@@ -42,7 +42,6 @@ Compara el equipo equipado real contra la fase objetivo de la build y prioriza m
 5. **Actualizar perfil y entregar plan priorizado**:
    - Actualiza `equipment.confirmed_upgrades`, `equipment.pending_replacements`, `character.level`, `updated_at` y cualquier dato nuevo que el usuario confirme dentro de `verified_in_game` en el YAML activo.
    - Guarda cualquier ítem confirmado que esté en el **alijo/stash** (ej. amuletos o piezas de intercambio) dentro de `verified_in_game.stash_notes`, **no** mezclado en `pending_replacements`.
-   - Si hubo cambios relevantes en equipo, nivel o build, regenera automáticamente el archivo `gem_export_path` del perfil activo (siguiendo `poe2-gem-export`) para que el Gem móvil no quede desincronizado.
    - Presenta mejoras ordenadas en:
      - **Crítico** (huecos vacíos, trampas activas o requisitos rotos)
      - **Alta** (mayores ganancias de DPS/supervivencia compatibles con el nivel actual)

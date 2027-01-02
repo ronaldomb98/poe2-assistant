@@ -17,7 +17,7 @@ Punto de entrada único del asistente: prepara el entorno tras clonar el repo, d
 
 1. **Detectar el modo (cambio rápido vs nueva guía en mismo personaje vs alta nueva)**:
    - Revisa `profiles/` y `profiles/active.yaml`.
-   - **Cambio rápido de perfil existente**: si el usuario solo quiere activar otro perfil ya guardado en `profiles/`, actualiza `profiles/active.yaml` (`active_profile` y `gem_export` apuntando al `gem_export_path` único de ese perfil), regenera/sincroniza el Gem export si está desactualizado y verifica con `git status --ignored -s` sin repetir instalación ni login.
+   - **Cambio rápido de perfil existente**: si el usuario solo quiere activar otro perfil ya guardado en `profiles/`, actualiza `profiles/active.yaml` (`active_profile`) y verifica con `git status --ignored -s` sin repetir instalación ni login.
    - **Nueva guía/variante para un personaje que ya existe**: hereda los datos compartidos desde el perfil previo de ese personaje (`player`, `character.other_characters`, `currency.balances`, `currency.budget_rules` y `verified_in_game.stash_notes`) para no perder ni desfasar currency o notas de alijo.
 
 2. **Verificar requisitos e instalar el plugin local del MCP (si falta)**:
@@ -49,15 +49,12 @@ Punto de entrada único del asistente: prepara el entorno tras clonar el repo, d
      - Currency actual y reglas de reserva (ej. cuántos Divines mantener intactos).
    - Lee la guía objetivo (vía navegador/web o `poe2_pob_decode` si aplica) para extraer weapon sets, ítems clave, prioridades de stats y trampas de sinergia.
 
-6. **Crear/activar el perfil y sincronizar exportación de Gem**:
-   - Siguiendo [profile.example.yaml](../../../templates/profile.example.yaml), crea `profiles/<slug>.yaml` asignando siempre un **`gem_export_path` único por `<slug>`**: `profiles/<slug>-gemini-gem.md` (nunca reutilices el archivo Gem de otra build del mismo personaje).
-   - Actualiza `profiles/active.yaml`:
+6. **Crear/activar el perfil**:
+   - Siguiendo [profile.example.yaml](../../../templates/profile.example.yaml), crea `profiles/<slug>.yaml` y actualiza `profiles/active.yaml`:
      ```yaml
      active_profile: profiles/<slug>.yaml
-     gem_export: profiles/<slug>-gemini-gem.md
      ```
-   - Ejecuta automáticamente los pasos de `poe2-gem-export` para mantener `profiles/<slug>-gemini-gem.md` siempre sincronizado con el perfil activo.
 
 7. **Verificar privacidad y confirmar**:
    - Ejecuta `git status --ignored -s` y confirma que `profiles/*` (excepto `profiles/.gitkeep`) y `tools/` aparezcan ignorados (`!!`).
-   - Confirma que ya puede usar `poe2-build-audit`, `poe2-trade-shopper`, `poe2-build-sync`, `poe2-gem-export`, o volver a llamar `poe2-setup` para agregar o cambiar personajes.
+   - Confirma que ya puede usar `poe2-build-audit`, `poe2-trade-shopper`, `poe2-build-sync`, o volver a llamar `poe2-setup` para agregar o cambiar personajes.
