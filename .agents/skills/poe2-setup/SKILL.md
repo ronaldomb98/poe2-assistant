@@ -15,18 +15,19 @@ Punto de entrada único del asistente: prepara el entorno tras clonar el repo, d
 
 ## Pasos
 
-1. **Detectar el modo (cambio rápido vs alta / setup inicial)**:
+1. **Detectar el modo (cambio rápido vs nueva guía en mismo personaje vs alta nueva)**:
    - Revisa `profiles/` y `profiles/active.yaml`.
-   - **Cambio rápido de perfil existente**: si el usuario solo quiere activar otro perfil ya guardado en `profiles/`, actualiza `profiles/active.yaml` (`active_profile` y `gem_export`), verifica con `git status --ignored -s` y termina sin repetir instalación ni login.
+   - **Cambio rápido de perfil existente**: si el usuario solo quiere activar otro perfil ya guardado en `profiles/`, actualiza `profiles/active.yaml` (`active_profile` y `gem_export` apuntando al `gem_export_path` único de ese perfil), regenera/sincroniza el Gem export si está desactualizado y verifica con `git status --ignored -s` sin repetir instalación ni login.
+   - **Nueva guía/variante para un personaje que ya existe**: hereda los datos compartidos desde el perfil previo de ese personaje (`player`, `character.other_characters`, `currency.balances`, `currency.budget_rules` y `verified_in_game.stash_notes`) para no perder ni desfasar currency o notas de alijo.
 
 2. **Verificar requisitos e instalar el plugin local del MCP (si falta)**:
-   - Si ya existen `tools/poe2-mcp-server/dist/index.js` y `.agents/plugins/poe2-mcp/mcp_config.json`, salta directo al siguiente paso (solo ofrece actualizarlo si el usuario lo pide).
+   - Si ya existen `tools/poe2-mcp-server/dist/index.js` y `~/.gemini/config/plugins/poe2-mcp/mcp_config.json`, salta directo al siguiente paso (solo ofrece actualizarlo si el usuario lo pide).
    - Si faltan, verifica `node -v` (debe ser `>= 22`) y `git --version`, y ejecuta:
      ```bash
      node scripts/setup-mcp.mjs
      ```
-   - Esto clona y compila `sergeyklay/poe2-mcp-server` localmente y genera `.agents/plugins/poe2-mcp/mcp_config.json` (ignorado por Git) solo para este workspace.
-   - Si el usuario necesita revisar o habilitar el plugin, enlázalo como `[PoE2 MCP Server](customization://poe2-mcp)` y recuerda recargar o reiniciar Antigravity si las herramientas `poe2_*` aún no aparecen.
+   - Esto clona y compila `sergeyklay/poe2-mcp-server` en `tools/poe2-mcp-server/` (ignorado por Git) e instala el plugin `poe2-mcp` en `~/.gemini/config/plugins/poe2-mcp` fijando el ejecutable exacto de Node (`>= 22`), activable/desactivable desde la sección de Plugins de Antigravity.
+   - Si el usuario necesita revisar o habilitar el plugin, enlázalo como `[PoE2 MCP Server](customization://poe2-mcp)` y recuerda abrir un chat nuevo o recargar Antigravity si las herramientas `poe2_*` aún no aparecen.
 
 3. **Iniciar sesión en Path of Exile 2 (sin compartir contraseñas)**:
    - Usa el subagente `browser` para abrir `https://pathofexile2.com/my-account/characters`.
@@ -48,14 +49,15 @@ Punto de entrada único del asistente: prepara el entorno tras clonar el repo, d
      - Currency actual y reglas de reserva (ej. cuántos Divines mantener intactos).
    - Lee la guía objetivo (vía navegador/web o `poe2_pob_decode` si aplica) para extraer weapon sets, ítems clave, prioridades de stats y trampas de sinergia.
 
-6. **Crear/activar el perfil y exportación opcional de Gem**:
-   - Siguiendo [profile.example.yaml](../../../templates/profile.example.yaml), crea `profiles/<slug>.yaml` y actualiza `profiles/active.yaml`:
+6. **Crear/activar el perfil y sincronizar exportación de Gem**:
+   - Siguiendo [profile.example.yaml](../../../templates/profile.example.yaml), crea `profiles/<slug>.yaml` asignando siempre un **`gem_export_path` único por `<slug>`**: `profiles/<slug>-gemini-gem.md` (nunca reutilices el archivo Gem de otra build del mismo personaje).
+   - Actualiza `profiles/active.yaml`:
      ```yaml
      active_profile: profiles/<slug>.yaml
      gem_export: profiles/<slug>-gemini-gem.md
      ```
-   - Pregunta si desea generar `profiles/<slug>-gemini-gem.md` ahora mediante `poe2-gem-export`.
+   - Ejecuta automáticamente los pasos de `poe2-gem-export` para mantener `profiles/<slug>-gemini-gem.md` siempre sincronizado con el perfil activo.
 
 7. **Verificar privacidad y confirmar**:
-   - Ejecuta `git status --ignored -s` y confirma que `profiles/*` (excepto `profiles/.gitkeep`), `tools/` y `.agents/plugins/poe2-mcp/mcp_config.json` aparezcan ignorados (`!!`).
+   - Ejecuta `git status --ignored -s` y confirma que `profiles/*` (excepto `profiles/.gitkeep`) y `tools/` aparezcan ignorados (`!!`).
    - Confirma que ya puede usar `poe2-build-audit`, `poe2-trade-shopper`, `poe2-build-sync`, `poe2-gem-export`, o volver a llamar `poe2-setup` para agregar o cambiar personajes.

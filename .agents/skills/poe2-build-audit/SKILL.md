@@ -35,12 +35,14 @@ Compara el equipo equipado real contra la fase objetivo de la build y prioriza m
      - **Trampas de sinergia / anti-sinergias** listadas en `build.key_rules_and_traps`. Ignora si un ítem de ejemplo en la guía aparece como `Corrupted` o no (evalúa siempre sus características, mods, atributos y sockets reales).
      - **Weapon sets**: asignación correcta de armas, escudos y skills dependientes de set.
      - **Requisitos**: nivel requerido `<= character.level`, Fuerza/Destreza/Inteligencia y Spirit disponible.
-     - **Capas defensivas**: resistencias elementales/chaos, vida/ES, mitigación y sustain (leech/regen).
+     - **Capas defensivas**: resistencias elementales/chaos, vida/ES, mitigación y sustain (leech/regen). Si `verified_in_game.resistances` está vacío (`null`), reporta el **total sumado del equipo + runas** y advierte explícitamente la incertidumbre por recompensas permanentes de campaña y penalizaciones de mapas (`-60%`) antes de dar un `%` final por seguro.
      - **Sockets disponibles / `Artificer's Orb` + Runas / Soul Cores**: antes de recomendar reemplazar una pieza decente, confirma si se le pueden abrir sockets para cubrir resistencias, atributos o defensas más barato. Solo propón `Artificer's Orb` tras verificar las 3 condiciones: **(1)** no es `Corrupted` ni `Mirrored`, **(2)** es una clase elegible (NO Rings, Amulets, Belts, Quivers, Charms, Flasks ni Jewels; verifica clases/únicos especiales con `poe2_wiki_search`/`poe2_db_lookup` ante cualquier duda), y **(3)** tiene menos sockets que su tope estándar (máx. **2** en Body Armour/armas 2M; máx. **1** en Helmet/Gloves/Boots/Shield/armas 1M).
    - Cuando haya duda sobre una mecánica, único o mod, consulta `poe2_wiki_search`, `poe2_wiki_page` o `poe2_db_lookup` (MCP).
 
 5. **Actualizar perfil y entregar plan priorizado**:
    - Actualiza `equipment.confirmed_upgrades`, `equipment.pending_replacements`, `character.level`, `updated_at` y cualquier dato nuevo que el usuario confirme dentro de `verified_in_game` en el YAML activo.
+   - Guarda cualquier ítem confirmado que esté en el **alijo/stash** (ej. amuletos o piezas de intercambio) dentro de `verified_in_game.stash_notes`, **no** mezclado en `pending_replacements`.
+   - Si hubo cambios relevantes en equipo, nivel o build, regenera automáticamente el archivo `gem_export_path` del perfil activo (siguiendo `poe2-gem-export`) para que el Gem móvil no quede desincronizado.
    - Presenta mejoras ordenadas en:
      - **Crítico** (huecos vacíos, trampas activas o requisitos rotos)
      - **Alta** (mayores ganancias de DPS/supervivencia compatibles con el nivel actual)

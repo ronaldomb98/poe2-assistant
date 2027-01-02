@@ -30,17 +30,19 @@ Convierte la currency en vivo y encuentra compras concretas en el Trade oficial 
    - **Nivel**: filtrar `Required Level <= character.level` (salvo que el usuario pida pre-compra para futuros niveles).
    - **Trampas de sinergia**: excluir bases, únicos o corrupciones prohibidas por `build.key_rules_and_traps`.
    - **Estado `Corrupted` (ignorar por defecto)**: no repliques si un ítem de ejemplo en la guía aparece como `Corrupted` o no; deja el filtro `Corrupted` **sin restringir** por defecto. Prioriza siempre características, mods, atributos, sockets actuales y precio. Solo filtra `Corrupted: No` cuando vayas a **modificar** el ítem después de comprarlo (abrir sockets con `Artificer's Orb`, subir calidad, craftear o aplicar anoint/enchant) porque esa vía salga más barata o mejor en total.
-   - **Prioridad defensiva**: consulta `verified_in_game.resistances` y atributos confirmados en el perfil para priorizar los mods que realmente faltan al buscar ítems raros.
+   - **Prioridad defensiva**: consulta `verified_in_game.resistances` y atributos confirmados en el perfil para priorizar los mods que realmente faltan al buscar ítems raros. Si `verified_in_game.resistances` está vacío (`null`), suma los valores del equipo + runas y advierte explícitamente que no refleja recompensas permanentes de campaña ni penalizaciones de mapas (`-60%`).
    - **Precio máximo**: respetar el presupuesto líquido disponible (y el tope por slot si se define).
 
-4. **Buscar y curar opciones en `pathofexile2.com/trade` (redirige a `pathofexile.com/trade2`)**:
+4. **Buscar y curar opciones en `https://pathofexile2.com/trade`**:
    - **Regla de subagentes**: puedes consultar las tasas de mercado (`poe2_currency_prices` / `poe2_currency_check` o un subagente `research`) en paralelo mientras `browser` prepara los filtros, pero usa máximo **1 instancia simultánea** de `browser` en Trade (búsquedas secuenciales ordenadas) para evitar rate-limits (HTTP 429) y CAPTCHAs.
    - Evalúa las mejores opciones por relación calidad/precio, verificando atributos requeridos, sockets/corrupciones y resistencias.
    - **Optimización de Divisas (`Currency Exchange`)**:
      - **Subir de divisa (ej. `Ex`/`Chaos` → `Divine`)**: no descartes una publicación mejor (o más barata al cambio) solo porque esté en `Divine` u otra divisa que no tengas en cantidad exacta; si el poder de compra disponible alcanza convirtiendo tus otras divisas, inclúyela indicando exactamente qué vender y cuánto comprar.
      - **Romper / cambiar divisa (ej. `Divine` → `Ex`/`Chaos` o `Chaos` ↔ `Ex`)**: si vender una divisa grande para comprar en `Exalted` o `Chaos` sale más barato o permite cubrir varios slots, propón ese cambio con el vuelto estimado.
      - **Respeto a reservas protegidas**: el plan principal debe respetar siempre `budget_rules`. Si romper o gastar una reserva protegida (ej. un Divine guardado) desbloquea una mejora claramente superior, preséntala aparte como **"Opción alternativa (tocando reserva)"** para que el usuario decida; nunca lo asumas.
-   - **Captura de enlaces exactos**: después de aplicar todos los filtros en cada búsqueda, copia siempre la **URL exacta de la barra de direcciones** (ej. `https://www.pathofexile.com/trade2/search/poe2/<League>/<query_id>`), junto con el nombre exacto del ítem y el usuario vendedor (handle), para poder localizar la publicación sin ambigüedad.
+   - **Captura de enlaces exactos + respaldo (en UNA sola pasada)**: no entregues únicamente una búsqueda amplia de categoría (80–200 resultados), ya que las piezas baratas de 1–5 Ex se venden o cambian de puesto en minutos. Para cada ítem recomendado, captura **ambos** enlaces desde la barra de direcciones (`https://pathofexile2.com/trade/search/poe2/<League>/<query_o_payload>`):
+     1. **Enlace exacto del ítem**: filtrado por nombre/base + vendedor o stats exactos, verificado mostrando **1 solo resultado**.
+     2. **Enlace de respaldo de categoría**: la búsqueda filtrada de la categoría/slot por si esa publicación puntual ya se vendió.
    - **Optimización con Sockets (`Artificer's Orb`) + Runas / Soul Cores**:
      - No descartes ítems **no corruptos** (o con sockets vacíos) más baratos solo porque les falte un poco de resistencia, atributo o defensa si abrir un socket con `Artificer's Orb` y poner una Runa o Soul Core cubre esa brecha. Un ítem `Corrupted` también es totalmente válido (y a menudo más barato) si ya trae los stats y sockets necesarios.
      - **Checklist obligatorio antes de recomendar abrir sockets con `Artificer's Orb`**:
@@ -54,12 +56,12 @@ Convierte la currency en vivo y encuentra compras concretas en el Trade oficial 
 
      | Slot / Ítem (Vendedor) | Mods clave / Sockets / Corrupción / Lv | Tipo | Precio (+ extra socket/runa) | Enlace exacto |
      | --- | --- | --- | --- | --- |
-     | ... | ... | `Instant Buyout` / `Whisper` | ... | `[Ver en Trade](<url_exacta>)` |
+     | ... | ... | `Instant Buyout` / `Whisper` | ... | `[Ítem exacto](<url_item>) · [Respaldo categoría](<url_cat>)` |
 
-   - **Regla de enlaces exactos**: cada `[Ver en Trade](...)` debe ser la URL literal devuelta por la búsqueda ejecutada (`.../trade2/search/poe2/<League>/<query_id>` con todos los filtros aplicados). **Prohibido** usar enlaces genéricos (como `https://pathofexile2.com/trade`) o inventar/adivinar IDs de consulta. Si no se pudo obtener la URL exacta, indícalo explícitamente en esa celda en lugar de inventar un enlace.
+   - **Regla de enlaces exactos**: ambos enlaces deben ser URLs literales devueltas por las búsquedas ejecutadas (`https://pathofexile2.com/trade/search/poe2/<League>/<query_o_payload>` con todos los filtros aplicados). El primero debe apuntar al ítem puntual (1 solo resultado verificado); el segundo sirve de respaldo de la categoría por si se vendió. **Prohibido** usar enlaces genéricos (como `https://pathofexile2.com/trade`) o inventar/adivinar IDs. Si no se pudo obtener la URL exacta, indícalo explícitamente en esa celda.
    - Si la compra recomendada requiere convertir divisas, añade un bloque **`Plan de Cambio (Currency Exchange)`** paso a paso indicando: divisa a vender → divisa a comprar → tasa en vivo usada (dejando un pequeño margen por el *spread* del exchange) → vuelto estimado.
    - Incluye siempre al final un bloque **`Resumen Antes → Después`**:
      - **Currency**: saldo inicial por divisa → cambios realizados (si aplica) → gasto total (ítems + `Artificer's Orb`/Runas si aplican) → saldo final exacto por divisa (confirmando si las reservas protegidas siguen intactas).
-     - **Cambios exactos** (usando `verified_in_game` si está completo, o delta directo pieza vs pieza): resistencias (Fire/Cold/Lightning/Chaos), atributos, Spirit y stats clave ya sumando las Runas/Soul Cores recomendadas.
+     - **Cambios exactos** (usando `verified_in_game` si está completo, o delta directo pieza vs pieza): resistencias (Fire/Cold/Lightning/Chaos), atributos, Spirit y stats clave ya sumando las Runas/Soul Cores recomendadas. Si `verified_in_game.resistances` está vacío (`null`), reporta el **total sumado del equipo + runas** y advierte explícitamente la incertidumbre por recompensas de campaña y penalizaciones de mapas (`-60%`), sin dar el `%` final en juego por garantizado.
      - **Impacto estimado en DPS/supervivencia**: distingue siempre explícitamente qué cifras son **exactas** y cuáles son **estimadas** (nunca inventes un `%` exacto de DPS total sin cálculo de PoB2).
    - **Regla estricta**: nunca hagas clic en `Secure Item`, `Whisper`, `Direct Whisper` ni completes transacciones sin confirmación explícita del usuario.

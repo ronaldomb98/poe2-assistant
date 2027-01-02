@@ -61,10 +61,12 @@ currency:
     updated_at: "YYYY-MM-DD"
     divine_to_exalted: 0
     chaos_to_exalted: 0
-  balances:
+    artificers_orb_to_exalted: 0
+  balances: # Puedes agregar cualquier otra divisa (regal, alchemy, vaal, etc.)
     divine: 0
     exalted: 0
     chaos: 0
+    regal: 0
   budget_rules:
     keep_divines_reserved: 0
     liquid_budget_note: "Define aquí qué currency se puede gastar ahora y qué se reserva para fases futuras."

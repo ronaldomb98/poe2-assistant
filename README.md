@@ -15,12 +15,10 @@ Sirve para:
 | --- | --- | --- |
 | `AGENTS.md` | Sí | Reglas siempre activas (ToS de GGG, confirmación obligatoria, lectura de perfil activo, consola/Instant Buyout, privacidad). |
 | `.agents/skills/*/SKILL.md` | Sí | 5 flujos reutilizables para cualquier jugador, liga o build. |
-| `.agents/plugins/poe2-mcp/plugin.json` | Sí | Plugin de workspace que activa el MCP únicamente dentro de este repositorio. |
-| `scripts/setup-mcp.mjs` | Sí | Script multiplataforma (macOS/Windows/Linux) que clona, compila y genera el `mcp_config.json` local del plugin. |
+| `scripts/setup-mcp.mjs` | Sí | Script multiplataforma (macOS/Windows/Linux) que clona, compila e instala el plugin `poe2-mcp` en Antigravity. |
 | `templates/` | Sí | Plantilla YAML de perfil (`profile.example.yaml`), ejemplo portable de MCP (`mcp_config.example.json`) e instrucciones para Gemini Gem (`gemini-gem-instructions.md`). |
 | `profiles/*` | **No** (`.gitignore`) | Tus perfiles reales (`active.yaml`, `<slug>.yaml` y `<slug>-gemini-gem.md`). Solo `profiles/.gitkeep` entra en Git. |
 | `tools/poe2-mcp-server/` | **No** (`.gitignore`) | Instalación y compilación local del servidor MCP. |
-| `.agents/plugins/poe2-mcp/mcp_config.json` | **No** (`.gitignore`) | Configuración local generada con la ruta absoluta de tu máquina. |
 
 ---
 
@@ -73,7 +71,7 @@ No necesitas memorizar nombres de skills. Abre este workspace en Antigravity y p
 
 El repositorio [`sergeyklay/poe2-mcp-server`](https://github.com/sergeyklay/poe2-mcp-server) no está publicado en npm (`"private": true`), requiere **Node.js ≥ 22** y se ejecuta localmente compilando `dist/index.js`.
 
-Para dejarlo disponible **solo en este repositorio** (sin tocar `~/.gemini/config/mcp_config.json` global), ejecuta este único comando en **macOS, Windows o Linux**:
+Para instalarlo y dejarlo listo en **macOS, Windows o Linux**, ejecuta este único comando:
 
 ```bash
 node scripts/setup-mcp.mjs
@@ -82,9 +80,9 @@ node scripts/setup-mcp.mjs
 El script:
 1. Verifica que tengas **Node.js ≥ 22**.
 2. Clona (o actualiza con `git pull`) el servidor en `tools/poe2-mcp-server/` (ignorado por Git), instala dependencias y ejecuta `npm run build`.
-3. Genera automáticamente `.agents/plugins/poe2-mcp/mcp_config.json` (ignorado por Git) con la ruta absoluta correcta para tu sistema operativo.
+3. Instala el plugin **`poe2-mcp`** en `~/.gemini/config/plugins/poe2-mcp` (en Windows: `%USERPROFILE%\.gemini\config\plugins\poe2-mcp`), fijando la ruta absoluta al ejecutable de Node (`>= 22`) y a `dist/index.js` — así Antigravity carga realmente sus servidores MCP (los `mcp_config.json` dentro de `.agents/plugins/` no se cargan en esta versión) y puedes activarlo o desactivarlo en un clic desde **Plugins** sin editar `~/.gemini/config/mcp_config.json`.
 
-Antigravity descubre el plugin local `.agents/plugins/poe2-mcp/` únicamente cuando abres este workspace. Si las herramientas (`poe2_currency_prices`, `poe2_currency_check`, `poe2_item_price`, `poe2_wiki_search`, `poe2_wiki_page`, `poe2_db_lookup`, `poe2_pob_decode`, `poe2_pob_compare`, `poe2_parse_item`, etc.) no aparecen de inmediato, recarga o reinicia la aplicación.
+Abre un chat nuevo o recarga Antigravity para que aparezcan las herramientas (`poe2_currency_prices`, `poe2_currency_check`, `poe2_item_price`, `poe2_wiki_search`, `poe2_wiki_page`, `poe2_db_lookup`, `poe2_pob_decode`, `poe2_pob_compare`, `poe2_parse_item`, etc.).
 
 > **Referencia portable**: `templates/mcp_config.example.json` se mantiene en el repo como ejemplo portable (por si alguna vez prefieres configurarlo manualmente en `~/.gemini/config/mcp_config.json`).
 > **Nota de ligas**: no es necesario fijar `--league` en `mcp_config.json`. Las skills indican siempre pasar la liga desde tu `profiles/<slug>.yaml` activo.

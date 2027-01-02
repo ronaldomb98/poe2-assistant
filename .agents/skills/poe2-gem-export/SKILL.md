@@ -12,8 +12,9 @@ Genera un resumen compacto y escaneable listo para subir al conocimiento de un *
 
 ## Pasos
 
-1. **Cargar perfil activo**:
+1. **Cargar perfil activo y garantizar nombre único por build**:
    - Lee `profiles/active.yaml` (incluyendo `active_profile` y `gem_export`) y el YAML del perfil activo.
+   - Verifica que cada perfil use su propio archivo único **`profiles/<slug>-gemini-gem.md`** (coincidiendo `profiles/active.yaml` `gem_export` con `gem_export_path` en `profiles/<slug>.yaml`) para que dos builds del mismo personaje nunca se sobrescriban ni queden desincronizadas.
    - Si el perfil lleva tiempo desactualizado y el usuario lo pide, ejecuta primero `poe2-build-audit`.
 
 2. **Generar `profiles/<slug>-gemini-gem.md`**:
